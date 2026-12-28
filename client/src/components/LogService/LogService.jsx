@@ -22,6 +22,8 @@ export default function LogService ({vehicles,services, fetchServices, fetchVehi
     cost: '',
     notes: ''
   });
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState('');
 
   useEffect(() => {
     if (serviceEdit) {
@@ -43,10 +45,19 @@ export default function LogService ({vehicles,services, fetchServices, fetchVehi
   async function handleSubmit(e) {
     e.preventDefault();
 
-    if(serviceEdit) {
-      await editService(serviceEdit, form)
-    } else {
-      await addService(form);
+    setSaving(true);
+    setSaveError('');
+    try {
+      if(serviceEdit) {
+        await editService(serviceEdit, form)
+      } else {
+        await addService(form);
+      }
+    } catch (error) {
+      console.error(error);
+      setSaveError('Could not save the service record. Please try again.');
+      setSaving(false);
+      return;
     }
 
     await fetchServices();
@@ -81,8 +92,9 @@ export default function LogService ({vehicles,services, fetchServices, fetchVehi
         <h2 className="text-2xl font-semibold mb-6 text-white">Log Service</h2>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm mb-1 text-slate-400">Vehicle</label>
+            <label htmlFor="service-vehicle" className="block text-sm mb-1 text-slate-400">Vehicle</label>
             <select 
+              id="service-vehicle"
               required
               value={form.vehicleId} 
               onChange={(e) => setForm({...form, vehicleId: Number(e.target.value)})}
@@ -97,8 +109,9 @@ export default function LogService ({vehicles,services, fetchServices, fetchVehi
             </select>
           </div>
           <div>
-            <label className="block text-sm mb-1 text-slate-400">Service Type</label>
+            <label htmlFor="service-type" className="block text-sm mb-1 text-slate-400">Service Type</label>
             <select
+              id="service-type"
               required 
               value={form.serviceType} 
               onChange={(e) => setForm({...form, serviceType: e.target.value})}
@@ -115,8 +128,9 @@ export default function LogService ({vehicles,services, fetchServices, fetchVehi
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm mb-1 text-slate-400">Date</label>
+              <label htmlFor="service-date" className="block text-sm mb-1 text-slate-400">Date</label>
               <input 
+                id="service-date"
                 required
                 type="date" 
                 value={form.date}
@@ -126,11 +140,13 @@ export default function LogService ({vehicles,services, fetchServices, fetchVehi
               />
             </div>
             <div>
-              <label className="block text-sm mb-1 text-slate-400">Mileage</label>
+              <label htmlFor="service-mileage" className="block text-sm mb-1 text-slate-400">Mileage</label>
               <input 
+                id="service-mileage"
                 required
                 placeholder="Enter mileage..."
                 type="number" 
+                min="0"
                 value={form.mileage} 
                 onChange={(e) => setForm({...form, mileage: e.target.value})}
                 className="w-full bg-neutral-800 border border-neutral-700 rounded-xl p-2 hover:border-orange-500 active:outline-orange-500 focus:outline-none" 
@@ -138,19 +154,23 @@ export default function LogService ({vehicles,services, fetchServices, fetchVehi
             </div>
           </div>
           <div>
-            <label className="block text-sm mb-1 text-slate-400">Cost (£)</label>
+            <label htmlFor="service-cost" className="block text-sm mb-1 text-slate-400">Cost (£)</label>
             <input 
+              id="service-cost"
               required
               placeholder="Enter cost..."
               type="number" 
+              min="0"
+              step="0.01"
               value={form.cost} 
               onChange={(e) => setForm({...form, cost: e.target.value})}
               className="w-full bg-neutral-800 border border-neutral-700 rounded-xl p-2 hover:border-orange-500 active:outline-orange-500 focus:outline-none" 
             />
           </div>
           <div>
-            <label className="block text-sm mb-1 text-slate-400">Notes (optional)</label>
+            <label htmlFor="service-notes" className="block text-sm mb-1 text-slate-400">Notes (optional)</label>
             <textarea 
+              id="service-notes"
               rows='4' 
               placeholder="Additional details..." 
               value={form.notes} 
@@ -158,10 +178,12 @@ export default function LogService ({vehicles,services, fetchServices, fetchVehi
               className="w-full bg-neutral-800 border border-neutral-700 rounded-xl p-2 hover:border-orange-500 active:outline-orange-500 focus:outline-none" 
             />
           </div>
+          {saveError && <p role="alert" className="text-sm text-red-400">{saveError}</p>}
           <div className="flex gap-4">
           <button 
             type="submit" 
-            className="w-60 bg-orange-600 rounded-lg py-2 font-medium mt-2 cursor-pointer hover:bg-orange-700"> 
+            disabled={saving}
+            className="w-60 bg-orange-600 rounded-lg py-2 font-medium mt-2 cursor-pointer hover:bg-orange-700 disabled:opacity-60 disabled:cursor-wait"> 
             {serviceEdit ? 'Update Service' : 'Log Service'}
           </button>
           <button type="button" className="w-60 bg-red-600 py-2 mt-2 rounded-lg font-medium cursor-pointer hover:bg-red-800" onClick={handleCancel}>

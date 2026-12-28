@@ -12,7 +12,7 @@ test('Cancel leaves the record unchanged', async ({ page, request }, testInfo) =
 
   try {
     await page.goto(`/vehicles/${vehicle.id}`);
-    await page.getByText('30,000 mi').locator('xpath=../..').getByRole('button').first().click();
+    await page.getByRole('button', { name: 'Edit service record' }).click();
     await expect(page.getByPlaceholder('Additional details...')).toHaveValue('original');
     await page.getByPlaceholder('Additional details...').fill('should be discarded');
 

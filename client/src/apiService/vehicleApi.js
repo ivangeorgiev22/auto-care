@@ -29,21 +29,17 @@ export async function getVehicleById(id) {
 
 export async function addVehicle(data) {
   // data = {make, model, year, licensePlate};
-  try {
-    const res = await fetch(`${URL}/vehicles`, {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify(data)
-    });
+  const res = await fetch(`${URL}/vehicles`, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(data)
+  });
 
-    if (!res.ok) {
-      throw new Error(`Failed to add vehicle: ${res.status}`);
-    }
-
-    return res.json();
-  } catch (error) {
-    console.error(error);
+  if (!res.ok) {
+    throw new Error(`Failed to add vehicle: ${res.status}`);
   }
+
+  return res.json();
 };
 
 export async function removeVehicle(id) {
