@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useSearchParams } from 'react-router';
+import { useLocation, useNavigate, useSearchParams } from 'react-router';
 import { addService, editService } from "../../apiService/serviceApi";
 import { Link } from "react-router";
 import {format} from 'date-fns';
@@ -9,6 +9,7 @@ import {format} from 'date-fns';
 export default function LogService ({vehicles,services, fetchServices, fetchVehicles}) {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  const location = useLocation();
 
   const selectedVehicle = searchParams.get('vehicleId');
   const serviceEdit = searchParams.get('edit');
@@ -57,6 +58,14 @@ export default function LogService ({vehicles,services, fetchServices, fetchVehi
       navigate('/');
     }
     
+  }
+
+  function handleCancel() {
+    if (location.key === 'default') {
+      navigate('/');
+    } else {
+      navigate(-1);
+    }
   }
 
   if (vehicles.length === 0) {
@@ -155,7 +164,7 @@ export default function LogService ({vehicles,services, fetchServices, fetchVehi
             className="w-60 bg-orange-600 rounded-lg py-2 font-medium mt-2 cursor-pointer hover:bg-orange-700"> 
             {serviceEdit ? 'Update Service' : 'Log Service'}
           </button>
-          <button className="w-60 bg-red-600 py-2 mt-2 rounded-lg font-medium cursor-pointer hover:bg-red-800" onClick={() => navigate(-1)}>
+          <button type="button" className="w-60 bg-red-600 py-2 mt-2 rounded-lg font-medium cursor-pointer hover:bg-red-800" onClick={handleCancel}>
             Cancel
           </button>
           </div>

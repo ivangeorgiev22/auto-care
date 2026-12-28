@@ -7,6 +7,8 @@ export default defineConfig({
     environment: 'jsdom',
     include: ['test/**/*.test.{js,jsx}'],
     setupFiles: ['./test/setup.js'],
+    // Start every test with empty mock call history.
+    clearMocks: true,
     restoreMocks: true,
   },
 })
