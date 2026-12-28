@@ -1,19 +1,8 @@
-const express = require('express');
-const cors = require('cors');
-const vehicleRouter = require('./routers/vehicleRouter.js');
-const serviceRouter = require('./routers/serviceRouter.js');
+const app = require('./app.js');
 const db = require('./models/index.js')
 
-const PORT = 3000;
-const app = express();
-
-app.use(cors({
-  origin: 'http://localhost:5173'
-}));
-app.use(express.json());
-
-app.use('/vehicles', vehicleRouter);
-app.use('/services', serviceRouter);
+const PORT = Number(process.env.PORT) || 3000;
+const HOST = process.env.HOST || '127.0.0.1';
 
 (async () => {
   try {
@@ -21,12 +10,15 @@ app.use('/services', serviceRouter);
     console.log('Postgres Connected');
     await db.sequelize.sync();
     console.log('Models synced successfully');
-    app.listen(PORT, () => {
-      console.log(`Server listening on http://127.0.0.1:${PORT}`);
+    app.listen(PORT, HOST, (error) => {
+      if (error) {
+        console.error('Server failed to start', error);
+        process.exit(1);
+      }
+      console.log(`Server listening on http://${HOST}:${PORT}`);
     })
-    
+
   } catch (error) {
     console.error('Connection failed', error);
   }
 })();
-

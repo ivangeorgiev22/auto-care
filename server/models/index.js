@@ -1,11 +1,16 @@
 const { Sequelize } = require('sequelize');
 const db = {};
 
-const sequelize = new Sequelize('auto_care', 'ivangeorgiev', '', {
-  host: 'localhost',
-  dialect: 'postgres',
-  port: 5432
-});
+const sequelize = new Sequelize(
+  process.env.DB_NAME || 'auto_care',
+  process.env.DB_USER || 'ivangeorgiev',
+  process.env.DB_PASSWORD || '',
+  {
+    host: process.env.DB_HOST || 'localhost',
+    dialect: 'postgres',
+    port: Number(process.env.DB_PORT) || 5432
+  }
+);
 
 db.Sequelize = Sequelize;
 db.sequelize = sequelize;
