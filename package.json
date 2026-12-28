@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "npm test --prefix server && npm test --prefix client",
+    "test:e2e": "playwright test"
   },
   "repository": {
     "type": "git",
@@ -17,5 +18,8 @@
   "bugs": {
     "url": "https://github.com/ivangeorgiev22/auto-care/issues"
   },
-  "homepage": "https://github.com/ivangeorgiev22/auto-care#readme"
+  "homepage": "https://github.com/ivangeorgiev22/auto-care#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
 }
