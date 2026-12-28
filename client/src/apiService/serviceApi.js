@@ -14,21 +14,17 @@ export async function getServices () {
 };
 
 export async function addService (data) {
-  try {
-    const res = await fetch(`${URL}/services`, {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify(data)
-    });
+  const res = await fetch(`${URL}/services`, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(data)
+  });
 
-    if(!res.ok) {
-      throw new Error(`Failed to add service: ${res.status}`);
-    }
-
-    return res.json();
-  } catch (error) {
-    console.error(error);
+  if(!res.ok) {
+    throw new Error(`Failed to add service: ${res.status}`);
   }
+
+  return res.json();
 };
 
 export async function removeService (id) {
@@ -49,15 +45,15 @@ export async function removeService (id) {
 };
 
 export async function editService(id, data) {
-  try {
-    const res = await fetch(`${URL}/services/${id}`, {
-      method: 'PATCH',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify(data)
-    });
+  const res = await fetch(`${URL}/services/${id}`, {
+    method: 'PATCH',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(data)
+  });
 
-    return res.json();
-  } catch (error) {
-    console.error(error);
+  if(!res.ok) {
+    throw new Error(`Failed to update service: ${res.status}`);
   }
+
+  return res.json();
 };
