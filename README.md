@@ -79,3 +79,10 @@ You will need to start both the backend server and frontend client in order for 
    npm run dev
    ```
 
+## Known security advisories
+
+`npm audit` in `server` reports 2 moderate findings (reviewed December 2026). Both are one issue:
+[GHSA-w5hq-g745-h8pq](https://github.com/advisories/GHSA-w5hq-g745-h8pq) in `uuid` 8, which Sequelize 6 depends on.
+It affects `uuid.v3`, `v5` and `v6`; Sequelize only calls `v1` and `v4`.
+
+Do not run `npm audit fix --force`: it would downgrade Sequelize to version 3. Review this again when Sequelize is upgraded.
